@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" font-family="Inter, sans-serif">
+  <rect width="920" height="300" fill="#0D0F14"/>
+  <g fill="#151922" stroke="#2A3042" rx="12">
+    <rect x="20" y="95" width="180" height="110" rx="12"/>
+    <rect x="240" y="95" width="180" height="110" rx="12"/>
+    <rect x="460" y="95" width="200" height="110" rx="12"/>
+    <rect x="700" y="95" width="200" height="110" rx="12"/>
+  </g>
+  <g fill="#EEF1F7" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="110" y="140">Flutter UI</text>
+    <text x="330" y="140">FramePlanner</text>
+    <text x="560" y="140">FrameExtractor</text>
+    <text x="800" y="140">Export</text>
+  </g>
+  <g fill="#9AA3B5" font-size="12" text-anchor="middle">
+    <text x="110" y="165">Riverpod · go_router</text>
+    <text x="330" y="165">pure Dart, tested</text>
+    <text x="560" y="165">Pigeon → native plugin</text>
+    <text x="800" y="165">gal · ZIP · share</text>
+    <text x="560" y="240">Android: MediaMetadataRetriever + MediaCodec · iOS: AVAssetImageGenerator + AVAssetReader</text>
+    <text x="560" y="262">files on disk: cache/frames/&lt;jobId&gt; · progress events only over the channel</text>
+  </g>
+  <g stroke="#4C8DFF" stroke-width="3" fill="none">
+    <line x1="200" y1="150" x2="240" y2="150"/>
+    <line x1="420" y1="150" x2="460" y2="150"/>
+    <line x1="660" y1="150" x2="700" y2="150"/>
+  </g>
+</svg>

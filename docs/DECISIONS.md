@@ -43,7 +43,12 @@ One short entry per decision: choice + reason. Versions verified on pub.dev 2026
   `assets/fonts/`, OFL license) — works offline; tabular numerals via `FontFeature.tabularFigures()`.
 - **History store: JSON file** `history.json` in app documents (metadata + paths only),
   rewritten atomically (tmp + rename); stale jobs pruned on launch.
-- **Native channel: hand-written typed contract** behind Dart `FrameExtractor` interface
-  (MethodChannel `com.framesnap/frame_extractor`, EventChannel `.../events`) instead of
-  Pigeon codegen — same API surface, no codegen step to break CI; recorded here per brief §3.2
-  deviation note. Plugin package: `packages/frame_extractor`.
+- **Native channel: Pigeon** (HostApi for probe/extractOne/keyframes/start/cancel/
+  openAppSettings/copyFilesToFolder + FlutterApi callback for throttled progress
+  events carrying path snapshots). Plugin package: `packages/frame_extractor`.
+  Android compiles against SDK 36: `METADATA_KEY_*` are Int constants there and
+  the sync-sample flag is `MediaExtractor.SAMPLE_FLAG_SYNC`.
+- **iOS deployment target left at the template's 15.0** (gal needs 13+; raising
+  the floor above every plugin minimum is the safer default for v1).
+- **Folder destination**: Android SAF tree URIs are copied natively
+  (`Docu

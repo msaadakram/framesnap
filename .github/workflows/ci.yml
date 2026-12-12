@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Format check
+        run: dart format --set-exit-if-changed lib test packages/frame_extractor/lib
+      - name: Analyze
+        run: flutter analyze
+      - name: Test (app)
+        run: flutter test
+      - name: Test (frame_extractor plugin)
+        working-directory: packages/frame_extractor
+        run: flutter test
+      - name: Build debug APK (proves native plugin compiles)
+        run: flutter build apk --debug

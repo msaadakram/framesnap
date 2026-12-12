@@ -55,3 +55,22 @@
 - Goal: signing config docs (no secrets), R8/App Bundle config, privacy policy + manifests,
   README with architecture diagram and run instructions, store copy draft.
 - Test plan: release APK/AAB attempt; final report.
+
+## Status (2026-12-12)
+- Phases 0-7 implemented; Phase 8 done except store submission (signing via
+  gitignored `android/key.properties` with debug fallback, R8+shrink in
+  release, privacy policy + iOS PrivacyInfo.xcprivacy + photo usage strings,
+  README + architecture.svg, store listing draft).
+- Verified: `flutter analyze` zero issues; 76 app tests + 2 plugin tests pass
+  (planner/estimator/naming/formatters/settings/history/export-ZIP unit tests;
+  widget tests for onboarding/home/editor/capture/results/viewer/settings/
+  gallery; end-to-end processing->results->gallery-save flow test with fake
+  extractor + mock gal channel).
+- Builds verified: debug APK (arm64), release APK (21.9 MB, R8/shrunk; release
+  manifest declares no INTERNET/ACCESS_NETWORK_STATE via src/release overlay),
+  release AAB (59.7 MB). Kotlin SDK-36 fixes: Int METADATA_KEY_*, SAMPLE_FLAG_SYNC,
+  Long pigeon ints; release lint needs JDK 21.
+- Not completed: on-device runtime verification. An API-36 emulator booted
+  repeatedly but the shared host (other tenants' builds/emulators) killed it
+  during APK install; `integration_test/extraction_test.dart` is written and
+  ready to run on a quiet device/emulator. iOS build untested (no Xcode).
