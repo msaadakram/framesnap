@@ -14,6 +14,8 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # Pigeon schema is analyzed in the plugin package itself.
+    - packages/frame_extractor/pigeon/**
 
 linter:
   # The lint rules applied to this project can be customized in the

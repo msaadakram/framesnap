@@ -1,0 +1,29 @@
+name: frame_extractor
+description: "FrameSnap native frame-extraction engine (Android MediaMetadataRetriever/MediaCodec, iOS AVAssetImageGenerator/AVAssetReader) exposed to Dart via Pigeon."
+version: 1.0.0
+homepage:
+
+environment:
+  sdk: ^3.14.3
+  flutter: '>=3.47.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  meta: ^1.19.0
+  plugin_platform_interface: ^2.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^30.0.4
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.framesnap.frame_extractor
+        pluginClass: FrameExtractorPlugin
+      ios:
+        pluginClass: FrameExtractorPlugin
